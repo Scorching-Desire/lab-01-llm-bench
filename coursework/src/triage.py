@@ -1,5 +1,6 @@
 """Bounded agent that can only request policy evidence and draft a route."""
 import json
+import re
 import time
 from dataclasses import asdict
 from typing import Literal
@@ -23,6 +24,11 @@ class Draft(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     status: Literal["draft", "review"]
     sector: str | None
+
+
+def canonical_sector(value):
+    match = re.fullmatch(r"(?:сектор\s+)?[АA]([0-9]{2})", value.strip(), re.IGNORECASE) if value else None
+    return f"сектор А{match[1]}" if match else None
 
 
 def decide(run, receipt: DocFields, station: str, *, lookup=rag.answer, baseline=False) -> dict:
@@ -70,9 +76,9 @@ def decide(run, receipt: DocFields, station: str, *, lookup=rag.answer, baseline
             messages.extend([response, {"role": "tool", "tool_name": "lookup_policy",
                                         "content": json.dumps(asdict(evidence), ensure_ascii=False)}])
         if proposed is not None:
-            if proposed.status == "draft" and proposed.sector and (baseline or
-                    (evidence and evidence.fact == proposed.sector)):
-                return dict(status="draft", sector=proposed.sector, reason="ok",
+            sector = canonical_sector(proposed.sector)
+            if proposed.status == "draft" and sector and (baseline or (evidence and evidence.fact == sector)):
+                return dict(status="draft", sector=sector, reason="ok",
                             evidence=asdict(evidence) if evidence else None, steps=attempt)
             reason = "model_review" if proposed.status == "review" else "unverified_route"
     except ValidationError:
