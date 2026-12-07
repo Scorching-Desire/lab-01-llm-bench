@@ -49,5 +49,9 @@ def test_mcp_contracts_and_direct_parity(tmp_path, windows_loopback):
                 call = await client.call_tool(name, args)
                 assert not call.is_error
                 assert call.content[0].text == direct.call(name, json.dumps(args), step=0)[0]
+            extra = {"amounts": ["1"], "unused": "synthetic"}
+            rejected = await client.call_tool("sum_receipts", extra)
+            result, trace = direct.call("sum_receipts", json.dumps(extra), step=0)
+            assert rejected.is_error and not trace["ok"] and rejected.content[0].text == result
 
     asyncio.run(verify())

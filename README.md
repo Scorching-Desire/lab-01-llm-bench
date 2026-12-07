@@ -4,6 +4,24 @@ Lab 01: відтворюваний LLM bench для маршрутизації �
 [Офіційне завдання](https://koldovsky.github.io/2026-2027-practical-genai-agentic-course/labs/01-llm-bench).
 Звіт і чесний статус кожної вимоги: [docs/lab1/README.md](docs/lab1/README.md).
 
+## Lab 04 · Агент звірки квитанцій
+
+[Звіт Lab 04](docs/lab4/README.md) та [офіційне завдання](https://koldovsky.github.io/2026-2027-practical-genai-agentic-course/labs/04-agentic-systems/). Відтворіть таблиці з вимірювань у чистому клоні двома командами:
+
+```powershell
+python -m uv sync --locked --python 3.13
+python -m uv run python scripts/report.py agent agent_flips agent_fails safety
+```
+
+Для живого повтору встановіть `ollama pull qwen2.5:3b`, запустіть Ollama на 127.0.0.1:11434 і виконайте:
+
+```powershell
+python -m uv run python -m bench.agent --split test --only t010,t012 --seed 17 --out results/lab4/defense.jsonl
+python -m uv run python scripts/replay.py --summary results/lab4/02-loop-final-a.jsonl
+```
+
+Повтор із моделлю дописує виміри. Другу команду можна виконати офлайн.
+
 ## Lab 03 · RAG та адаптація
 
 [Звіт Lab 03](docs/lab3/README.md) і [офіційне завдання](https://koldovsky.github.io/2026-2027-practical-genai-agentic-course/labs/03-rag-adaptation/).

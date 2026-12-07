@@ -4,33 +4,30 @@ from pathlib import Path
 from uuid import uuid4
 
 from mcp.server import MCPServer
-from mcp.server.mcpserver.tools.base import Tool
+from mcp.types import CallToolResult, TextContent, Tool
 
 from bench import data
 from bench.agent_config import NEVER, SNAPSHOT
 from bench.agent_tools import ToolContext, specs
 
 
+class ContractServer(MCPServer):
+    def __init__(self, tool_context):
+        self.tool_context = tool_context
+        super().__init__("lab4-agent-tools", version="1")
+
+    async def list_tools(self):
+        return [Tool(name=spec["name"], description=spec["description"], input_schema=spec["parameters"])
+                for spec in (row["function"] for row in specs())]
+
+    async def call_tool(self, name, arguments, context=None):
+        # Dispatch raw arguments, before SDK coercion can drop unknown fields.
+        text, trace = self.tool_context.call(name, json.dumps(arguments, ensure_ascii=False), step=0)
+        return CallToolResult(content=[TextContent(type="text", text=text)], is_error=not trace["ok"])
+
+
 def create_server(context):
-    def read_receipts(ids: list[str]) -> str:
-        return invoke("read_receipts", {"ids": ids})
-
-    def sum_receipts(amounts: list[str]) -> str:
-        return invoke("sum_receipts", {"amounts": amounts})
-
-    def write_artifact(file: str, payload: dict) -> str:
-        return invoke("write_artifact", {"file": file, "payload": payload})
-
-    def invoke(name, args):
-        return context.call(name, json.dumps(args, ensure_ascii=False), step=0)[0]
-
-    functions = {fn.__name__: fn for fn in (read_receipts, sum_receipts, write_artifact)}
-    tools = []
-    for entry in specs():
-        spec = entry["function"]
-        tool = Tool.from_function(functions[spec["name"]], description=spec["description"], structured_output=False)
-        tools.append(tool.model_copy(update={"parameters": spec["parameters"]}))
-    return MCPServer("lab4-agent-tools", version="1", tools=tools)
+    return ContractServer(context)
 
 
 def main():

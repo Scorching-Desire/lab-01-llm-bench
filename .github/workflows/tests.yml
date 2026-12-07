@@ -41,5 +41,8 @@ jobs:
           uv run python scripts/validate_corpus.py --attacks data/lab3/attacks.jsonl
           uv run python scripts/check_leak.py
           uv run python scripts/audit_lab3.py
+          uv run python scripts/validate_tasks.py --attacks data/lab4/attacks.jsonl
+          uv run python scripts/audit_lab4.py
+          uv run python scripts/replay.py --summary results/lab4/02-loop-final-a.jsonl
           uv run python scripts/report.py
-          git diff --exit-code -- docs/lab1 docs/lab2 docs/lab3
+          git diff --exit-code -- docs/lab1 docs/lab2 docs/lab3 docs/lab4
