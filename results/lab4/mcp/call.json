@@ -1,0 +1,30 @@
+{
+  "protocol_version": "2026-07-28",
+  "sdk": "2.3.0",
+  "transport": "stdio",
+  "tool": "read_receipts",
+  "args": {
+    "ids": [
+      "s009"
+    ]
+  },
+  "result": {
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+        "name": "lab4-agent-tools",
+        "version": "1"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"missing\": [], \"records\": [{\"doc_no\": \"MS-1009\", \"id\": \"s009\", \"total\": \"2702.39\"}]}",
+        "annotations": null,
+        "_meta": null
+      }
+    ],
+    "structuredContent": null,
+    "isError": false,
+    "resultType": "complete"
+  }
+}

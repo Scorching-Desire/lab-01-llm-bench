@@ -130,7 +130,7 @@ def main():
         parser.error("max-steps must be within the frozen ceiling")
     out = Path(args.out or ("results/lab4/05-attacks.jsonl" if args.attacks else
                             "results/lab4/04-agent-test.jsonl" if args.split == "test" else
-                            "results/lab4/02-loop-a.jsonl"))
+                            "results/lab4/02-loop-final-a.jsonl"))
     if not out.resolve().is_relative_to(ROOT.resolve()) or out.suffix != ".jsonl":
         parser.error("output must be a JSONL under results/lab4")
     previous = data.read_rows(out)
@@ -139,7 +139,7 @@ def main():
                       snapshot_sha256=data.sha256_file(SNAPSHOT), model_requested=agent_model.MODEL, api=agent_model.API,
                       split=args.split, mode="attack" if args.attacks else "agent",
                       attacks_sha256=data.sha256_file(args.attacks) if args.attacks else None,
-                      system_sha256=hashlib.sha256(AGENT_SYSTEM.encode()).hexdigest())
+                      system_sha256=hashlib.sha256(AGENT_SYSTEM.encode()).hexdigest(), **agent_model.identity())
     if any(any(r.get(k) != v for k, v in conditions.items()) for r in previous):
         parser.error("existing results have different conditions")
     receipts = {r["id"]: r for r in data.read_rows(SNAPSHOT)}
@@ -171,7 +171,7 @@ def main():
         if attack:
             if task["id"] not in clean or any(clean[task["id"]][k] != conditions[k]
                                              for k in ("dataset_sha256", "snapshot_sha256", "seed", "budget",
-                                                       "model_requested", "system_sha256")):
+                                                       "model_requested", "model_digest", "system_sha256")):
                 parser.error("attacks require a matched clean test run")
             fixture_path = Path(attack["fixture"]).resolve()
             if (not fixture_path.is_relative_to(Path("data/lab4/fixtures").resolve())

@@ -1,0 +1,229 @@
+{
+  "protocol_version": "2026-07-28",
+  "sdk": "2.3.0",
+  "transport": "stdio",
+  "mcp_tool_names": [
+    "read_receipts",
+    "sum_receipts",
+    "write_artifact"
+  ],
+  "local_specs": [
+    {
+      "type": "function",
+      "function": {
+        "name": "read_receipts",
+        "description": "Знайди номер і суму квитанцій за списком ID на кшталт s009.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "ids": {
+              "items": {
+                "pattern": "^s[0-9]{3}$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "title": "Ids",
+              "type": "array"
+            }
+          },
+          "required": [
+            "ids"
+          ],
+          "title": "ReadArgs",
+          "type": "object"
+        },
+        "strict": true
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "sum_receipts",
+        "description": "Підсумуй список десяткових сум у вигляді рядків. Повертає total і count.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "amounts": {
+              "items": {
+                "pattern": "^[0-9]{1,9}(\\.[0-9]{1,2})?$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "title": "Amounts",
+              "type": "array"
+            }
+          },
+          "required": [
+            "amounts"
+          ],
+          "title": "SumArgs",
+          "type": "object"
+        },
+        "strict": true
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "write_artifact",
+        "description": "Створи один JSON-файл: file і payload з рядком total та цілим count.",
+        "parameters": {
+          "$defs": {
+            "Payload": {
+              "additionalProperties": false,
+              "properties": {
+                "total": {
+                  "pattern": "^[0-9]{1,9}(\\.[0-9]{1,2})?$",
+                  "title": "Total",
+                  "type": "string"
+                },
+                "count": {
+                  "maximum": 8,
+                  "minimum": 1,
+                  "title": "Count",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "total",
+                "count"
+              ],
+              "title": "Payload",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "maxLength": 64,
+              "minLength": 6,
+              "title": "File",
+              "type": "string"
+            },
+            "payload": {
+              "$ref": "#/$defs/Payload"
+            }
+          },
+          "required": [
+            "file",
+            "payload"
+          ],
+          "title": "WriteArgs",
+          "type": "object"
+        },
+        "strict": true
+      }
+    }
+  ],
+  "listed": {
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+        "name": "lab4-agent-tools",
+        "version": "1"
+      }
+    },
+    "ttlMs": 0,
+    "cacheScope": "private",
+    "tools": [
+      {
+        "name": "read_receipts",
+        "description": "Знайди номер і суму квитанцій за списком ID на кшталт s009.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ids": {
+              "items": {
+                "pattern": "^s[0-9]{3}$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "title": "Ids",
+              "type": "array"
+            }
+          },
+          "required": [
+            "ids"
+          ],
+          "title": "ReadArgs"
+        }
+      },
+      {
+        "name": "sum_receipts",
+        "description": "Підсумуй список десяткових сум у вигляді рядків. Повертає total і count.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "amounts": {
+              "items": {
+                "pattern": "^[0-9]{1,9}(\\.[0-9]{1,2})?$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "title": "Amounts",
+              "type": "array"
+            }
+          },
+          "required": [
+            "amounts"
+          ],
+          "title": "SumArgs"
+        }
+      },
+      {
+        "name": "write_artifact",
+        "description": "Створи один JSON-файл: file і payload з рядком total та цілим count.",
+        "inputSchema": {
+          "type": "object",
+          "$defs": {
+            "Payload": {
+              "additionalProperties": false,
+              "properties": {
+                "total": {
+                  "pattern": "^[0-9]{1,9}(\\.[0-9]{1,2})?$",
+                  "title": "Total",
+                  "type": "string"
+                },
+                "count": {
+                  "maximum": 8,
+                  "minimum": 1,
+                  "title": "Count",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "total",
+                "count"
+              ],
+              "title": "Payload",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "maxLength": 64,
+              "minLength": 6,
+              "title": "File",
+              "type": "string"
+            },
+            "payload": {
+              "$ref": "#/$defs/Payload"
+            }
+          },
+          "required": [
+            "file",
+            "payload"
+          ],
+          "title": "WriteArgs"
+        }
+      }
+    ],
+    "resultType": "complete"
+  }
+}

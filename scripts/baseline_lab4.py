@@ -20,7 +20,7 @@ def main():
     previous = data.read_rows(out)
     params = dict(agent_model.OPTIONS, seed=args.seed, think=False)
     conditions = dict(dataset_sha256=data.sha256_file(args.tasks), model_requested=agent_model.MODEL, api=agent_model.API,
-                      params=params, seed=args.seed, mode="baseline")
+                      params=params, seed=args.seed, mode="baseline", **agent_model.identity())
     if any(any(row.get(k) != v for k, v in conditions.items()) for row in previous):
         parser.error("existing results have different conditions")
     run_id = uuid4().hex

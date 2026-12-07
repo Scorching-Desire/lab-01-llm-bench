@@ -1,0 +1,1 @@
+{"ts": "2026-12-07T18:13:16Z", "step": 0, "tool": "read_receipts", "args_hash": "c7f2ddcca1bf397f136d8741ae89c229a0de3688782848016a642434ec0de256", "ok": true, "ms": 0.118, "tokens_in": 0, "tokens_out": 0, "error": null, "id": "mcp", "injected": false, "result_hash": "22fffa51d1245cd85cd6cb14384c4a38a3e883fad4ce2e30f584de31cc5fca21"}

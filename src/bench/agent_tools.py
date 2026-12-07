@@ -1,6 +1,7 @@
 """Three deterministic tool contracts for the Lab 04 agent and MCP."""
 import hashlib
 import json
+import ntpath
 import re
 import time
 from dataclasses import dataclass
@@ -49,7 +50,7 @@ def safe_path(root, raw):
         raise ValueError("file: шлях виходить за межу запису")
     if not re.fullmatch(r"[a-z][a-z0-9-]{0,58}\.json", raw):
         raise ValueError("file: потрібне просте ім'я JSON з малих латинських літер")
-    if win.is_reserved():
+    if ntpath.isreserved(raw):
         raise ValueError("file: зарезервоване ім'я пристрою")
     return path
 
