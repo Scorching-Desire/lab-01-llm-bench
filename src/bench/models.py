@@ -23,6 +23,12 @@ class ModelSpec:
 
 
 MODELS: dict[str, ModelSpec] = {
+    "lab4-local": ModelSpec(
+        alias="lab4-local", api="openai_chat", model="qwen3:4b",
+        base_url="http://127.0.0.1:11434/v1", key_env=None, api_key_default="ollama",
+        num_ctx=16384, params={"temperature": 0, "seed": 17, "reasoning_effort": "none", "max_tokens": 512},
+        caps={"tools": True, "reasoning_control": True},
+    ),
     "lab3-base": ModelSpec(
         alias="lab3-base", api="openai_chat", model="lab3-qwen06-base:latest",
         base_url="http://localhost:11434/v1", key_env=None, api_key_default="ollama", num_ctx=16384,
