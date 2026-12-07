@@ -118,11 +118,11 @@ def test_pipeline_vision_to_grounded_agent(tmp_path, monkeypatch):
     Image.new("RGB", (15, 15)).save(path)
     real = triage.decide
 
-    def decide(context, receipt, station):
+    def decide(context, receipt, station, *, baseline=False):
         def lookup(context, question, **kw):
             return rag.answer(context, question, find=lambda *a: [EVIDENCE], **kw)
 
-        return real(context, receipt, station, lookup=lookup)
+        return real(context, receipt, station, lookup=lookup, baseline=baseline)
 
     monkeypatch.setattr(cli.triage, "decide", decide)
     context = run(response(RECEIPT), call(arguments={"station": "лазер Оріон"}), response({"citation": 1}),

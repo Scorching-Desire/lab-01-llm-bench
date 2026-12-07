@@ -18,13 +18,13 @@ from coursework.src.runtime import Failure, Run, append
 
 SUITES = ("vision", "rag", "triage", "pipeline")
 VARIANTS = {"vision": ("image", "text"), "rag": ("top3", "top1", "plain"),
-            "triage": ("agent", "plain"), "pipeline": ("integrated",)}
+            "triage": ("agent", "plain"), "pipeline": ("integrated", "plain")}
 DEFAULTS = {"vision": "image", "rag": "top3", "triage": "agent", "pipeline": "integrated"}
 
 
-def pipeline(run, image, station):
+def pipeline(run, image, station, *, baseline=False):
     receipt = vision.extract(run, image=Path(image))
-    return dict(receipt=receipt.model_dump(mode="json"), decision=triage.decide(run, receipt, station))
+    return dict(receipt=receipt.model_dump(mode="json"), decision=triage.decide(run, receipt, station, baseline=baseline))
 
 
 def guarded(fn, *args, **kwargs):
@@ -58,7 +58,9 @@ def evaluate(run, suite, item, variant):
                                                          result["citation_correct"])
     else:
         if suite == "pipeline":
-            result = guarded(pipeline, run, item["media"], item["station"])
+            if data.sha256_file(item["media"]) != item["media_sha256"]:
+                raise ValueError("pipeline image hash changed")
+            result = guarded(pipeline, run, item["media"], item["station"], baseline=variant == "plain")
             got = result.get("value", {}).get("decision", {})
             fields = result.get("value", {}).get("receipt", {})
             result["fields_correct"] = all(score.compare_field(k, item["receipt"][k], fields.get(k)) == "ok"
