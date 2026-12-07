@@ -5,7 +5,7 @@
 | Пункт | Крок | Де доказ | Команда перевірки | Виконано |
 |---|---|---|---|---|
 | Г1 | 00, 06 | Публічний репозиторій, [опис задачі](agent.md) | Звірити таблицю групи | Запис студента не підтверджено |
-| Г2 | 06 | Workflow tests.yml і перевірки всіх лабораторних | `python -m uv run pytest` | Локально так, GitHub Actions після публікації |
+| Г2 | 06 | Workflow tests.yml і перевірки всіх лабораторних | `python -m uv run pytest` | Так, [доказ публікації та CI](verification.md#публікація) |
 | Г3 | 00–06 | [Межі](agent.md), фіксована база Л3, синтетичні дані | `uv run python scripts/check_bounds.py`, `uv run python scripts/audit_lab4.py` | Так, три відмови і заморожені файли збережено |
 | Г4 | 06 | Ця таблиця | Звірити перший розділ | Так |
 | П1 | 00 | [agent.md](agent.md), agent_config.py, коміт 151554f до появи циклу | `git log --oneline -- docs/lab4/agent.md src/bench/agent.py` | Так |
