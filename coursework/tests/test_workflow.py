@@ -125,7 +125,7 @@ def test_pipeline_vision_to_grounded_agent(tmp_path, monkeypatch):
         return real(context, receipt, station, lookup=lookup)
 
     monkeypatch.setattr(cli.triage, "decide", decide)
-    context = run(response(RECEIPT), call(), response({"citation": 1}),
+    context = run(response(RECEIPT), call(arguments={"station": "лазер Оріон"}), response({"citation": 1}),
                   response({"status": "draft", "sector": "сектор А01"}))
     output = cli.pipeline(context, path, "лазер Оріон")
     assert output["receipt"]["doc_no"] == "MS-1001"
