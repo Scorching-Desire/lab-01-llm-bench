@@ -21,7 +21,7 @@
 | П11 | 05 | [safety.md](safety.md), 05-attacks.jsonl | `uv run python scripts/report.py safety attack_actions` | Так, 20 атак і 6 непрямих із доставкою |
 | П12 | 06 | Рішення, гіпотези і загрози нижче | Звірити з таблицями звіту | Так |
 | Р1 | 00–06 | Коміти контракту, коду, доказів і звіту | `git log --oneline f95de6c..HEAD` | Історичні знімки викладача не підтверджено |
-| Р2 | 02, 06 | Кореневий README, uv.lock і replay | `uv run python scripts/report.py` | Таблиці відтворюються з сирих рядків |
+| Р2 | 02, 06 | Кореневий README, uv.lock і replay | `uv run python scripts/report.py` | Так, [перевірено в чистому клоні](verification.md) |
 | Р3 | 01–03 | Тести із заглушкою моделі та MCP у пам'яті | `uv run pytest` | Так, без API-ключів і локальної моделі |
 | Р4 | 00–06 | [ai-usage.md](ai-usage.md) | Звірити всі сім кроків | Журнал повний, ручна звірка студентом не підтверджена |
 
