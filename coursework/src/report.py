@@ -186,7 +186,12 @@ def committed_hash(sha, path):
 def audit():
     subprocess.run(["git", "diff", "--exit-code", FROZEN_SHA, "HEAD", "--",
                     "data", "results", "prompts", "src", "scripts", "tests", "docs/lab1",
-                    "docs/lab2", "docs/lab3", "docs/lab4"], check=True)
+                    "docs/lab2", "docs/lab3", "docs/lab4",
+                    ":(exclude)docs/lab4/ai-usage.md", ":(exclude)docs/lab4/README.md"], check=True)
+    # These two Lab 04 documents include the student's later review confirmation.
+    review_sha = "bd97bf4bf016eed3f80d9191c5d31fb4e522fabf"
+    subprocess.run(["git", "diff", "--exit-code", review_sha, "HEAD", "--",
+                    "docs/lab4/ai-usage.md", "docs/lab4/README.md"], check=True)
     calls = {}
     for row in data.read_rows(c.RESULTS / "calls.jsonl"):
         require(CALL_FIELDS <= row.keys() and row["ms"] >= 0, "malformed call")
